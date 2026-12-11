@@ -1,0 +1,32 @@
+# Local build outputs & dependencies
+node_modules/
+dist/
+dist-ssr/
+.vite/
+*.tsbuildinfo
+
+# Tests & Playwright artifacts
+tests/
+test-results/
+playwright-report/
+blob-report/
+playwright/
+playwright.config.ts
+
+# Scripts, docs, README media & Docker files
+scripts/
+docs/
+gifs/
+gifs-originals/
+AGENTS.md
+Dockerfile
+Dockerfile.*
+.dockerignore
+nginx.conf
+
+# Git & CI
+.git/
+.github/
+.vercel/
+.env
+.env.*

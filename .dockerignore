@@ -1,0 +1,48 @@
+# Git & CI
+.git/
+.github/
+.gitignore
+.vercel/
+
+# Dependencies & build outputs
+node_modules/
+dist/
+dist-ssr/
+.vite/
+*.tsbuildinfo
+
+# Tests & Playwright artifacts
+tests/
+test-results/
+playwright-report/
+blob-report/
+playwright/
+playwright.config.ts
+
+# Scripts & documentation (not needed for production build)
+scripts/
+docs/
+AGENTS.md
+
+# Environment variables & logs
+.env
+.env.*
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Docker files
+Dockerfile
+Dockerfile.*
+.dockerignore
+docker-compose*.yml
+
+# Editor & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.sw?

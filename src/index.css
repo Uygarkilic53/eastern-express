@@ -1,0 +1,311 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --scene-bg: #0e131b;
+  --scene-glow: rgba(224, 159, 62, 0.22);
+  --scene-accent: #e09f3e;
+  background-color: var(--scene-bg);
+  color: #f2f4f8;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: var(--font-sans);
+  background-color: var(--scene-bg);
+  color: #f2f4f8;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+/* Ambient radial atmospheric wash driven by GSAP CSS variables */
+.scene-ambient-wash {
+  background:
+    radial-gradient(
+      52% 42% at 22% 38%,
+      var(--scene-glow) 0%,
+      transparent 72%
+    ),
+    radial-gradient(
+      46% 36% at 82% 62%,
+      var(--scene-glow) 0%,
+      transparent 76%
+    );
+}
+
+/* Tactile ticket-ink texture for arrival stamps */
+.ticket-stamp-grain {
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.14) 0.5px, transparent 0.5px),
+    radial-gradient(rgba(0, 0, 0, 0.28) 0.5px, transparent 0.5px);
+  background-size: 5px 5px, 7px 7px;
+  background-position: 0 0, 2px 3px;
+}
+
+/* Calm, understated ambient warmth animations for station lights, windows, and headlight cones */
+@keyframes scene-light-calm {
+  0%,
+  100% {
+    opacity: 0.88;
+    transform: scale(0.985);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.015);
+  }
+}
+
+@keyframes scene-beam-calm {
+  0%,
+  100% {
+    opacity: 0.86;
+    transform: scale(0.995);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.008);
+  }
+}
+
+.scene-light-calm {
+  animation: scene-light-calm var(--light-breath-speed, 6.4s) ease-in-out
+    var(--light-breath-delay, 0s) infinite;
+  will-change: opacity, transform;
+}
+
+.scene-beam-calm {
+  animation: scene-beam-calm var(--light-breath-speed, 6.8s) ease-in-out
+    var(--light-breath-delay, 0s) infinite;
+  transform-box: view-box;
+  will-change: opacity, transform;
+}
+
+/* SVG station marker keyboard focus ring */
+.station-marker-node:focus-visible .station-focus-ring {
+  opacity: 1;
+}
+
+/* Reactive 3-bar audio equalizer waveform (GPU scaleY only) */
+@keyframes eq-bar-pulse-1 {
+  0%,
+  100% {
+    transform: scaleY(0.32);
+  }
+  45% {
+    transform: scaleY(1);
+  }
+  75% {
+    transform: scaleY(0.54);
+  }
+}
+
+@keyframes eq-bar-pulse-2 {
+  0%,
+  100% {
+    transform: scaleY(0.76);
+  }
+  35% {
+    transform: scaleY(0.28);
+  }
+  70% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes eq-bar-pulse-3 {
+  0%,
+  100% {
+    transform: scaleY(0.45);
+  }
+  50% {
+    transform: scaleY(0.95);
+  }
+  80% {
+    transform: scaleY(0.26);
+  }
+}
+
+.eq-bar-1,
+.eq-bar-2,
+.eq-bar-3 {
+  transform-origin: bottom center;
+  will-change: transform;
+}
+
+.eq-bar-1 {
+  animation: eq-bar-pulse-1 0.92s ease-in-out infinite;
+}
+
+.eq-bar-2 {
+  animation: eq-bar-pulse-2 0.78s ease-in-out 0.14s infinite;
+}
+
+.eq-bar-3 {
+  animation: eq-bar-pulse-3 1.05s ease-in-out 0.28s infinite;
+}
+
+/* Metallic brass-crimson foil sheen for TerminusPassport boarding pass */
+@keyframes foil-ambient-drift {
+  0%,
+  100% {
+    opacity: 0.24;
+    transform: translate3d(-4%, 0, 0);
+  }
+  50% {
+    opacity: 0.42;
+    transform: translate3d(4%, 0, 0);
+  }
+}
+
+.foil-shimmer {
+  background:
+    radial-gradient(
+      52% 68% at var(--foil-x, 50%) var(--foil-y, 45%),
+      rgba(244, 211, 142, 0.32) 0%,
+      rgba(224, 159, 62, 0.14) 34%,
+      rgba(158, 42, 43, 0.12) 60%,
+      transparent 78%
+    ),
+    linear-gradient(
+      118deg,
+      transparent 18%,
+      rgba(255, 232, 186, 0.18) 44%,
+      rgba(224, 159, 62, 0.22) 50%,
+      rgba(181, 61, 61, 0.12) 56%,
+      transparent 82%
+    );
+  mix-blend-mode: screen;
+  animation: foil-ambient-drift 7.5s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+/* Crystalline high-altitude frost corner vignette driven by --frost-opacity */
+.frost-vignette {
+  opacity: var(--frost-opacity, 0);
+  background:
+    radial-gradient(
+      44% 40% at 0% 0%,
+      rgba(218, 240, 255, 0.44) 0%,
+      rgba(166, 212, 242, 0.16) 44%,
+      transparent 76%
+    ),
+    radial-gradient(
+      44% 40% at 100% 0%,
+      rgba(218, 240, 255, 0.42) 0%,
+      rgba(166, 212, 242, 0.15) 44%,
+      transparent 76%
+    ),
+    radial-gradient(
+      42% 38% at 0% 100%,
+      rgba(205, 232, 252, 0.36) 0%,
+      rgba(148, 198, 235, 0.12) 42%,
+      transparent 74%
+    ),
+    radial-gradient(
+      42% 38% at 100% 100%,
+      rgba(205, 232, 252, 0.38) 0%,
+      rgba(148, 198, 235, 0.14) 42%,
+      transparent 74%
+    );
+  box-shadow: inset 0 0 26px rgba(198, 230, 255, 0.22);
+  transition: opacity 420ms ease-out;
+}
+
+/* Mechanical Solari split-flap character transition */
+@keyframes split-flap-flip {
+  0% {
+    opacity: 0.25;
+    transform: perspective(360px) rotateX(-78deg) scaleY(0.86);
+  }
+  58% {
+    opacity: 1;
+    transform: perspective(360px) rotateX(10deg) scaleY(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(360px) rotateX(0deg) scaleY(1);
+  }
+}
+
+.split-flap-char {
+  display: inline-block;
+  transform-origin: center center;
+  backface-visibility: hidden;
+  animation: split-flap-flip 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+/* Die-cut semi-circular side cutouts for vintage railway boarding passes */
+.ticket-notch-mask {
+  -webkit-mask-image:
+    radial-gradient(circle 11px at 0% 50%, transparent 10.5px, #000 11px),
+    radial-gradient(circle 11px at 100% 50%, transparent 10.5px, #000 11px);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(circle 11px at 0% 50%, transparent 10.5px, #000 11px),
+    radial-gradient(circle 11px at 100% 50%, transparent 10.5px, #000 11px);
+  mask-composite: intersect;
+}
+
+/* Fixed tunnel darkening vignette scrubbed over Sivas -> Erzincan mountain tunnel */
+.tunnel-darken-overlay {
+  opacity: var(--tunnel-opacity, 0);
+  background:
+    radial-gradient(
+      68% 62% at 50% 48%,
+      rgba(4, 7, 12, 0.34) 0%,
+      rgba(3, 5, 9, 0.82) 64%,
+      rgba(2, 4, 7, 0.96) 100%
+    );
+  will-change: opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse,
+  .scene-light-calm,
+  .scene-beam-calm,
+  .eq-bar-1,
+  .eq-bar-2,
+  .eq-bar-3,
+  .foil-shimmer,
+  .split-flap-char {
+    animation: none !important;
+  }
+
+  .tunnel-darken-overlay {
+    opacity: 0 !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .backdrop-blur-md,
+  .backdrop-blur-sm {
+    backdrop-filter: none !important;
+    background-color: var(--scene-bg) !important;
+  }
+}
